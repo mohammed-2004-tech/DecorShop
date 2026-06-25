@@ -1,0 +1,41 @@
+﻿@model DecorShop.Models.NumbersSuction
+
+
+<div class="container p-3">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Category List</h2>
+        </div>
+        <div class="col-6 text-right">
+            <a  asp-action="AddNumbers" class="btn btn-primary">
+                <i class="fas fa-plus"></i> &nbsp; Add Numbers
+            </a>
+            <a  asp-action="EditNumbers" class="btn btn-primary">
+                <i class="fas fa-plus"></i> &nbsp; Edit Numbers
+            </a>
+        </div>
+    </div>
+    <div class="row border">
+        <div class="col-6">
+            <br />
+            <div>
+                <h6 class="text-primary">Finished projects:@Model.FinishedProjectsNum</h6>
+            </div>
+            <br />
+            <div>
+                <h6 class="text-primary">Awards:@Model.AwardsNum</h6>
+            </div>
+        </div>
+        <div class="col-6">
+            <br />
+            <div>
+                <h6 class="text-primary">Happy customers:@Model.HappyCustomersNum</h6>
+            </div>
+            <br />
+            <div>
+                <h6 class="text-primary">Working hours:@Model.WorkingHoursNum</h6>
+            </div>
+        </div>
+    </div>
+    <br /><br />
+</div>

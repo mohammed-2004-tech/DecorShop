@@ -1,0 +1,84 @@
+﻿@model DecorShop.Models.PhotoAlbum
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Upload Photos</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AddPhoto" asp-controller="Home"
+                          class="dropzone border rounded p-3 bg-light"
+                          id="myDropzone"
+                          enctype="multipart/form-data">
+
+                        <!-- Category Dropdown -->
+                        <div class="form-group mb-3">
+                            <label for="categoryDropdown" class="form-label fw-bold">Select Category</label>
+                            <select asp-for="CategoryId" asp-items="@ViewBag.CategoryDropDown"
+                                    class="form-control" id="categoryDropdown">
+                                <option disabled selected>-- Select Category --</option>
+                            </select>
+                        </div>
+
+                        <!-- Dropzone File Upload Section -->
+                        <div class="dropzone-previews text-center p-3 border rounded bg-white">
+                            <p class="text-muted">Drag files here or click to upload.</p>
+                        </div>
+
+                        <input type="hidden" id="categoryId" name="CategoryId" />
+
+                        <!-- Upload Button -->
+                        <div class="d-flex justify-content-center mt-3">
+                            <button type="button" id="uploadBtn" class="btn btn-success">
+                                <i class="fas fa-upload"></i> Upload Files
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dropzone and Bootstrap Scripts -->
+<script>
+    Dropzone.options.myDropzone = {
+        url: "/PhotoAlbum/AddPhoto", // Ensure correct endpoint
+        paramName: "files", // Must match the controller parameter (List<IFormFile> files)
+        autoProcessQueue: false, // Prevent automatic upload
+        maxFiles: 5, // Adjust the max file limit
+        maxFilesize: 2, // MB
+        acceptedFiles: ".jpg,.jpeg,.png",
+        addRemoveLinks: true, // Allows removing files before upload
+        dictDefaultMessage: "Drop files here or click to upload.",
+        init: function () {
+            var myDropzone = this;
+
+            // Capture category selection on change
+            document.querySelector("#categoryDropdown").addEventListener("change", function () {
+                document.getElementById("categoryId").value = this.value;
+            });
+
+            document.getElementById("uploadBtn").addEventListener("click", function () {
+                if (document.getElementById("categoryId").value === "") {
+                    alert("Please select a category before uploading.");
+                } else {
+                    myDropzone.processQueue();
+                }
+            });
+
+            this.on("sending", function (file, xhr, formData) {
+                formData.append("CategoryId", document.getElementById("categoryId").value);
+            });
+
+            this.on("success", function (file, response) {
+                console.log("File uploaded successfully", response);
+            });
+        }
+    };
+</script>
+
+<!-- Bootstrap Icons (Optional) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">

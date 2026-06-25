@@ -1,0 +1,158 @@
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>@ViewData["Title"] - DecorShop</title>
+    <link href="~/css/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Syncfusion ASP.NET Core controls styles -->
+    <link rel="stylesheet" href="https://cdn.syncfusion.com/ej2/28.1.33/fluent.css" />
+    <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+</head>
+<body>
+
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" asp-area="" asp-controller="Home" asp-action="Index">Decor Shop</a>
+        <!-- Sidebar Toggle-->
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
+        <!-- Navbar -->
+        <div class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        @* <li><hr class="dropdown-divider" /></li> *@
+                        <li><a class="dropdown-item" asp-controller="User" asp-action="Logout">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" asp-controller="Category" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-list"></i></div>
+                            Category
+                        </a>
+                        <a class="nav-link" asp-controller="AboutUs" asp-action="CreateAboutUs">
+                            <div class="sb-nav-link-icon"><i class="fa-regular fa-address-card"></i></div>
+                            Create About Us
+                        </a>
+                        <a class="nav-link" asp-controller="AboutUs" asp-action="EditAboutUs">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-user-pen"></i></div>
+                            Edit About Us
+                        </a>
+                        <a class="nav-link" asp-controller="ContactUs" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-regular fa-address-book"></i></div>
+                            Contact Us List
+                        </a>
+                        <a class="nav-link" asp-controller="ContactUsDes" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-regular fa-address-book"></i></div>
+                            Contact Us Description
+                        </a>
+                        <a class="nav-link" asp-controller="PhotoAlbum" asp-action="AddPhoto">
+                            <div class="sb-nav-link-icon"><i class="fa-regular fa-image"></i></div>
+                            Add Photo
+                        </a>
+                        <a class="nav-link" asp-controller="PhotoAlbum" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-regular fa-images"></i></div>
+                            Photo Gallery
+                        </a>
+                        <a class="nav-link" asp-controller="OurClients" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-user-tie"></i></div>
+                            Our Clients
+                        </a>
+                        <a class="nav-link" asp-controller="OurClients" asp-action="Create">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-user-pen"></i></div>
+                            Create Our Clients
+                        </a>
+                        <a class="nav-link" asp-controller="OurWorks" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-briefcase"></i></div>
+                            Our Works
+                        </a>
+                        <a class="nav-link" asp-controller="OurWorks" asp-action="Create">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-list-check"></i></div>
+                            Create Our Works
+                        </a>
+                        <a class="nav-link" asp-controller="Subscriber" asp-action="Index">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-list-check"></i></div>
+                            Subscribers
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>
+                    Welcome @Context.Session.GetString("Username")
+                </div>
+            </nav>
+        </div>
+
+        <div id="layoutSidenav_content">
+            <div class="container">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Your Website 2023</div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <!-- include jQuery library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.js"></script>
+
+    <!-- include FilePond library -->
+    <script src="https://unpkg.com/filepond/dist/filepond.min.js"></script>
+
+    <!-- include FilePond plugins -->
+    <script src="https://unpkg.com/filepond-plugin-image-preview/dist/filepond-plugin-image-preview.min.js"></script>
+
+    <!-- include FilePond jQuery adapter -->
+    <script src="https://unpkg.com/jquery-filepond/filepond.jquery.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+                function openNav() {
+          document.getElementById("mySidenav").style.width = "250px";
+        }
+
+        function closeNav() {
+          document.getElementById("mySidenav").style.width = "0";
+        }
+    </script>
+    <!-- Syncfusion ASP.NET Core controls scripts -->
+    <script src="https://cdn.syncfusion.com/ej2/28.1.33/dist/ej2.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+    <!-- Syncfusion ASP.NET Core Script Manager -->
+    <ejs-scripts></ejs-scripts>
+</body>
+</html>

@@ -1,0 +1,92 @@
+﻿@model DecorShop.Models.AboutUs
+
+<section class="py-3 py-md-5 border">
+    <form method="post" asp-action="EditAboutUs" enctype="multipart/form-data">
+        <div class="container">
+            <div class="row gy-3 gy-md-4 gy-lg-0 align-items-lg-center">
+                <div class="col-12 col-lg-6 col-xl-5">
+                    <!--Image-->
+                    <div>
+                        <div class="mb-4 d-flex justify-content-center">
+                            @if (Model?.Image == null)
+                            {
+                                <img id="selectedImage" src="~/defult img.jpeg" alt="example placeholder" style="width: 300px;" />
+
+                            }
+                            else
+                            {
+                                <img id="selectedImage" src="~/uploads/@Model.Image" alt="example placeholder" style="width: 300px;" />
+                            }
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <div data-mdb-ripple-init class="btn btn-primary btn-rounded">
+                                <label asp-for="@Model.Image" class="form-label text-white m-1" for="customFile1">Choose file</label>
+                                <input asp-for="@Model.Image" type="file" class="form-control d-none" id="customFile1" onchange="displaySelectedImage(event, 'selectedImage')" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6 col-xl-7">
+                    @* the title under About Me *@
+                    <div class="input-group">
+                        <span class="input-group-text">About me subtitle</span>
+                        <textarea asp-for="@Model.AboutMeSubTitle" class="form-control" aria-label="SubTitle for about me"></textarea>
+                    </div>
+                    <br />
+                    <div class="input-group mb-3">
+                        <input asp-for="@Model.NameOnThePic" type="text" class="form-control" placeholder="name" aria-label="name">
+                    </div>
+                    <div class="input-group mb-3">
+                        <input asp-for="@Model.ShortDescriptionOnThePic" type="text" class="form-control" placeholder="Short Description" aria-label="Short Description">
+                    </div>
+
+                    <div class="input-group">
+                        <input asp-for="@Model.Specialization" type="text" class="form-control" placeholder="Specialization" aria-label="Username">
+                        <input asp-for="@Model.DateOfBirth" type="date" class="form-control">
+                        <input asp-for="@Model.Education" type="text" class="form-control" placeholder="Education" aria-label="Username">
+                        <input asp-for="@Model.Hobby" type="text" class="form-control" placeholder="Hoppy" aria-label="Username">
+                    </div>
+                    <br />
+                    <div class="row align-items-center">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text" id="inputGroup-sizing-lg">The Title</span>
+                            <input type="text" asp-for="@Model.Title" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg">
+                        </div>
+                    </div>
+
+                    <br />
+                    <div class="row">
+                        <div class="input-group">
+                            <span class="input-group-text">Description</span>
+                            <textarea asp-for="@Model.Description" class="form-control" aria-label="With textarea"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row align-items-end justify-content-center">
+            <button type="submit" asp-for="Image" class="btn btn-primary col-md-3">Create About Us</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <script>
+        function displaySelectedImage(event, elementId) {
+            const selectedImage = document.getElementById(elementId);
+            const fileInput = event.target;
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    selectedImage.src = e.target.result;
+                };
+
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+    </script>
+}

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<DecorShop.Models.OurWorks>
+
+<h2 class="text-primary">Our Works</h2>
+@if (Model.Count() > 0)
+{
+
+
+    <table class="table table-bordered table-striped" style="width:100%">
+        <thead>
+            <tr>
+                <th>
+                    Id
+                </th>
+                <th>
+                    Name
+                </th>
+                <th>
+                    Photo
+                </th>
+                <th>
+                    Action
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var obj in Model)
+            {
+                <tr>
+                    <td width="20%">@obj.Id</td>
+                    <td width="15%">@obj.Name</td>
+                    <td width="20%"><img width="100px" src="~/uploads/@obj.Image" /></td>
+                    <td>
+                        <a asp-action="DeleteRecord" asp-route-Id="@obj.Id" class="btn btn-danger">Delete</a>
+                        <a asp-action="EditRecord" asp-route-Id="@obj.Id" class="btn btn-success">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
+else
+{
+    <p>there is no records</p>
+}

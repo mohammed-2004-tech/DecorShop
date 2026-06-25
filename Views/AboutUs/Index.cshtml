@@ -1,0 +1,20 @@
+﻿@model DecorShop.Models.AboutUs
+
+<div class="container text-center">
+    <div class="container text-center">
+        <div class="row align-items-center">
+            <div class="col">
+                @* in here will be the img *@
+                <img class="align-items-center" width="500px" src="~/uploads/@Model.Image" />
+            </div>
+            <div class="col">
+                <div class="row align-items-center">
+                    <h2>@Model.Title</h2>
+                </div>
+                <div class="row">
+                    <p>@Model.Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
